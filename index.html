@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollie Learns: learning games for ages 3 to 6 (Android)</title>
+<meta name="description" content="Learning games for ages 3 to 6. Ollie says every instruction out loud, there are no ads, it works offline, and purchases sit behind a grown-up question. Free on Google Play.">
+<link rel="canonical" href="https://codesky7.github.io/ollielearns/">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F3FF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ollie Learns">
+<meta property="og:url" content="https://codesky7.github.io/ollielearns/">
+<meta property="og:title" content="Ollie Learns: learning games for ages 3 to 6">
+<meta property="og:description" content="No ads, ever. Every instruction spoken out loud. Works offline. 4 games free on Google Play.">
+<meta property="og:image" content="https://codesky7.github.io/ollielearns/img/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Ollie the owl waving next to the Ollie Learns logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/fredoka.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka.woff) format("woff");font-weight:400 600;font-display:swap}
+:root{--ink:#2E1065;--ink-soft:#5B4A86;--paper:#F5F3FF;--card:#fff;--line:#E6E0FA;--purple:#7C3AED;--sun:#FFD23F;--sun-edge:#D9A400}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 Fredoka,ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(2.15rem,8.4vw,3.4rem)}
+h2{font-size:clamp(1.65rem,5.6vw,2.35rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+
+.top{padding:14px 0 10px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:1.25rem}
+.brand img{width:40px;height:40px;border-radius:10px}
+
+.hero{display:grid;gap:22px;padding-top:6px;padding-bottom:40px}
+.hero-art{width:100%;border-radius:22px;box-shadow:0 14px 30px -16px rgba(46,16,101,.45)}
+.lede{font-size:1.15rem;margin:14px 0 24px}
+.fine{margin-top:12px;font-size:.95rem;color:var(--ink-soft)}
+
+.play{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:56px;padding:0 1.6em;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:600;font-size:1.15rem;text-decoration:none;box-shadow:0 4px 0 var(--sun-edge);transition:transform .08s ease,box-shadow .08s ease}
+.play svg{width:1.15em;height:1.15em;flex:none}
+.play:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sun-edge)}
+.play:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 22px}
+.checks-head{display:flex;align-items:center;gap:14px}
+.checks-head img{width:92px;flex:none}
+.check-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:20px}
+.check-list li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.tick{width:40px;height:40px;border-radius:50%;background:var(--purple);display:grid;place-items:center}
+.tick svg{width:22px;height:22px}
+.check-list h3{margin:7px 0 4px}
+.check-list p,.facts p,.inside p,.free p{color:var(--ink-soft)}
+.pass{margin-top:24px;font-weight:600;font-size:1.2rem}
+
+.inside p{margin-top:12px;max-width:44em}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -20px 0;padding:4px 20px 16px;scrollbar-width:thin}
+.shots figure{margin:0;flex:0 0 82%;scroll-snap-align:center}
+.shots img{width:100%;border-radius:16px;border:1px solid var(--line)}
+
+.free p{margin-top:12px}
+.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.facts p{margin-top:4px}
+
+.final-inner{display:grid;justify-items:center;text-align:center;gap:18px}
+.final-inner img{width:150px}
+.final-inner p:not(.fine){margin:12px 0 22px;color:var(--ink-soft)}
+
+.foot{padding:28px 0 110px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-soft)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}
+.foot a{color:var(--ink);font-weight:600}
+
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px -10px rgba(46,16,101,.45);transform:translateY(160%);transition:transform .25s ease}
+.bar.show{transform:none}
+.bar img{width:40px;height:40px;border-radius:10px}
+.bar p{flex:1;display:grid;line-height:1.25}
+.bar span{font-size:.85rem;color:var(--ink-soft)}
+.play-sm{min-height:44px;padding:0 1.25em;font-size:1rem;box-shadow:0 3px 0 var(--sun-edge)}
+
+@media (min-width:880px){
+  .hero{grid-template-columns:1fr 1.05fr;align-items:center;gap:48px;padding-top:28px;padding-bottom:64px}
+  .hero-art{order:2}
+  .panel{padding:40px}
+  .check-list{grid-template-columns:repeat(3,1fr);gap:28px}
+  .shots figure{flex-basis:44%}
+  .free .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+  .facts{margin-top:0}
+  .final-inner{grid-template-columns:auto auto;justify-content:center;text-align:left;justify-items:start;gap:40px}
+  .final-inner img{width:200px}
+  .foot{padding-bottom:28px}
+  .bar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bar,.play{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><a class="brand" href="./"><img src="img/icon-96.png" width="40" height="40" alt=""><span>Ollie Learns</span></a></div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <img class="hero-art" src="img/hero-1024.webp" srcset="img/hero-720.webp 720w, img/hero-1024.webp 1024w" sizes="(min-width: 880px) 520px, calc(100vw - 40px)" width="1024" height="500" alt="Ollie the owl waving next to the Ollie Learns logo" fetchpriority="high">
+    <div>
+      <h1>Learning games for ages 3 to 6</h1>
+      <p class="lede">Ollie the owl says every instruction out loud, so your child can play before they can read. No ads, ever. Works offline.</p>
+      <a class="play" data-play href="https://play.google.com/store/apps/details?id=com.ollielearns.app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Get it on Google Play</a>
+      <p class="fine">Free to download · 4 games free · For Android</p>
+    </div>
+  </div>
+
+  <section class="checks" aria-labelledby="checks-h">
+    <div class="wrap">
+      <div class="panel">
+        <div class="checks-head">
+          <img src="img/owl-point.webp" width="444" height="400" alt="" loading="lazy">
+          <h2 id="checks-h">3 checks before any kids app goes on your phone</h2>
+        </div>
+        <ol class="check-list">
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div><h3>No ads at all</h3><p>No banners and no video ads. Not now, not ever.</p></div></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div><h3>Every instruction spoken</h3><p>Ollie says what to do out loud, so no reading is needed.</p></div></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div><h3>Purchases behind a grown-up question</h3><p>Before anything can be bought, someone has to answer a times-table question.</p></div></li>
+        </ol>
+        <p class="pass">Ollie Learns passes all three.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" aria-labelledby="inside-h">
+    <div class="wrap">
+      <h2 id="inside-h">What's inside</h2>
+      <p>Trace letters from A to Z, match letters to pictures, count, pop balloons by color, sort shapes, put together animal jigsaws, color pictures, feed hungry animals, scrub muddy cars, find matching pairs, guide animals through mazes and flip flashcards.</p>
+      <div class="shots" role="region" aria-label="Screenshots" tabindex="0">
+        <figure><img src="img/shot-02.webp" width="800" height="450" loading="lazy" alt="Screenshot: trace letters from A to Z"></figure>
+        <figure><img src="img/shot-03.webp" width="800" height="450" loading="lazy" alt="Screenshot: color fun pictures"></figure>
+        <figure><img src="img/shot-04.webp" width="800" height="450" loading="lazy" alt="Screenshot: scrub, rinse and shine a car"></figure>
+        <figure><img src="img/shot-05.webp" width="800" height="450" loading="lazy" alt="Screenshot: animal jigsaw puzzles"></figure>
+        <figure><img src="img/shot-06.webp" width="800" height="450" loading="lazy" alt="Screenshot: feed the hungry animals"></figure>
+        <figure><img src="img/shot-07.webp" width="800" height="450" loading="lazy" alt="Screenshot: find the matching pairs"></figure>
+        <figure><img src="img/shot-08.webp" width="800" height="450" loading="lazy" alt="Screenshot: help animals find their food in a maze"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="free" aria-labelledby="free-h">
+    <div class="wrap">
+      <div>
+        <h2 id="free-h">Free to start. No subscription.</h2>
+        <p>Download it free and play Letters, Colors, Feed the Animals and Coloring Book. One purchase unlocks the rest of the games. There is no subscription.</p>
+      </div>
+      <ul class="facts">
+        <li><h3>Works offline</h3><p>No Wi-Fi needed, so it's ready for car rides and trips.</p></li>
+        <li><h3>No personal data collected</h3><p>Ollie Learns doesn't collect any personal data.</p></li>
+        <li><h3>Made for small hands</h3><p>Big buttons and drag-and-drop games sized for small fingers.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <div class="wrap final-inner">
+      <img src="img/owl-sign.webp" width="436" height="400" alt="" loading="lazy">
+      <div>
+        <h2 id="final-h">Ready when you are</h2>
+        <p>Learning games for ages 3 to 6, with Ollie's voice guiding every step.</p>
+        <a class="play" data-play href="https://play.google.com/store/apps/details?id=com.ollielearns.app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Get it on Google Play</a>
+        <p class="fine">Free to download · For Android phones and tablets</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Legal"><a href="https://sites.google.com/view/ollie-learns-privacy-policy">Privacy policy</a><a href="https://sites.google.com/view/ollie-learns-terms-of-service">Terms of service</a></nav>
+    <p>Pictures on this page were made with the help of AI. Google Play and Android are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <img src="img/icon-96.png" width="40" height="40" alt="">
+  <p><strong>Ollie Learns</strong><span>Ages 3 to 6 · No ads</span></p>
+  <a class="play play-sm" data-play tabindex="-1" href="https://play.google.com/store/apps/details?id=com.ollielearns.app">Get it</a>
+</div>
+
+<script>
+(function () {
+  // Ad links carry utm_* tags; pass them to Google Play as the install referrer so Play Console
+  // can count installs per campaign. Visitors without tags get the clean store link.
+  var q = new URLSearchParams(location.search), parts = [];
+  ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
+    var v = q.get(k);
+    if (v) parts.push(k + "=" + encodeURIComponent(v));
+  });
+  if (parts.length) {
+    var ref = "&referrer=" + encodeURIComponent(parts.join("&"));
+    document.querySelectorAll("a[data-play]").forEach(function (a) { a.href += ref; });
+  }
+
+  // Phone-only bar: shows once the first button has scrolled away, hides at the last one.
+  var bar = document.getElementById("bar");
+  var first = document.querySelector(".hero .play"), last = document.querySelector(".final .play");
+  if (!bar || !first || !last || !("IntersectionObserver" in window)) return;
+  var firstGone = false, lastSeen = false;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.target === first) firstGone = !e.isIntersecting && e.boundingClientRect.top < 0;
+      else lastSeen = e.isIntersecting;
+    });
+    bar.classList.toggle("show", firstGone && !lastSeen);
+  });
+  io.observe(first);
+  io.observe(last);
+})();
+</script>
+</body>
+</html>
